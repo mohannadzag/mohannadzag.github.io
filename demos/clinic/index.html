@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيادات أقحوان</title>
+<meta name="claude:search" content="نظام تجريبي كامل لعيادة أسنان وتجميل وهمية اسمها أقحوان: موقع بيختار فيه المريض الخدمة واليوم والساعة من كرت حجز، ومساعد محادثة بيرد ويحجز، ولوحة للعيادة فيها المواعيد والتذكيرات وقائمة الانتظار. ألوان بيضا وأزرق مخضر هادي. ديمو نظام حجز عيادات.">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pri:#23535c;--pri2:#2f6b75;--soft:#e6f0f0;--mist:#f4f8f8;--ink:#182a2e;--mute:#52676c;--line:#d5e2e3;--focus:#3b98a5;--ok:#2f6b57}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"El Messiri","Readex Pro",Tahoma,serif;font-weight:600;line-height:1.25;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}p{margin:0}b{font-weight:500}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.btn{min-height:48px;padding:0 24px;border:0;border-radius:4px;background:var(--pri);color:#fff;font-weight:500}
+.btn:hover{background:var(--pri2)}.btn.lite{background:none;border:1px solid var(--pri);color:var(--pri)}
+.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.mute{color:var(--mute)}.num{direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.demo{background:var(--ink);color:#eef5f5;font-size:13px;padding:8px max(5vw,18px);text-align:center}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:0 max(5vw,18px)}
+header .in{display:flex;align-items:center;gap:12px;min-height:64px}
+.logo{display:flex;align-items:center;gap:9px;font:600 24px/1 "El Messiri",Tahoma,serif;color:var(--pri)}
+.sw{margin-inline-start:auto;display:flex;background:var(--soft);border-radius:4px;padding:3px}
+.logo,.sw button{white-space:nowrap}@media(max-width:520px){.logo{font-size:19px}.sw button{padding:0 9px!important;font-size:13px!important}}
+.sw button{border:0;background:none;min-height:42px;padding:0 14px;border-radius:3px;font-size:14px;color:var(--pri)}
+.sw button[aria-pressed=true]{background:var(--pri);color:#fff}
+</style>
+<p class="demo">نظام تجريبي: العيادة والأسماء والأسعار مثال، وما في موعد حقيقي بينحجز</p>
+<header><div class="in">
+  <div class="logo">عيادات أقحوان</div>
+  <div class="sw" role="group" aria-label="اختيار الواجهة"><button id="vSite" aria-pressed="true">موقع المريض</button><button id="vDash" aria-pressed="false">لوحة العيادة</button></div>
+</div></header>
+
+<main id="site">
+<style>
+.hero{background:var(--soft);padding:clamp(28px,4.5vw,64px) max(5vw,18px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(24px,5vw,72px);align-items:start}
+.hero h1{font-size:clamp(32px,4.8vw,54px);color:var(--pri)}
+.hero .lead{margin-top:14px;font-size:17px;max-width:30em}
+.facts{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid #c3d6d8}.facts li{padding:11px 0;border-bottom:1px solid #c3d6d8;display:flex;justify-content:space-between;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:clamp(18px,2.6vw,28px);box-shadow:0 10px 34px #182a2e14}
+.card h2{font-size:26px;margin-bottom:14px}
+.lab,.card label{display:block;font-weight:500;font-size:15px;margin:16px 0 7px}
+.f{width:100%;min-height:48px;border:1px solid #a9c0c3;border-radius:6px;background:#fff;padding:0 12px;font-size:16px}
+.days{display:flex;flex-wrap:wrap;gap:8px}
+.card .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.days button,.tm button{border:1px solid #a9c0c3;background:#fff;color:var(--ink);border-radius:6px;min-height:56px;padding:4px 10px;line-height:1.4;font-size:14px}
+.card .days button{padding:4px 2px}
+.days button b{display:block;font-size:16px}
+.tm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tm button{min-height:48px;padding:0;font-size:16px;font-weight:500;direction:ltr}
+.days button:not([aria-pressed=true]):hover,.tm button:not([aria-pressed=true]):hover:enabled{border-color:var(--pri);background:var(--mist)}
+.days button[aria-pressed=true],.tm button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.tm button:disabled{background:#eef1f1;border-color:#eef1f1;color:#74868a;text-decoration:line-through;cursor:not-allowed}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.sum{margin-top:18px;padding:12px 14px;background:var(--mist);border-radius:6px}.sum b{display:block}
+.card .btn{width:100%;margin-top:10px}.err{color:#a01533;font-size:14px;min-height:24px;font-weight:400}
+.wa{background:var(--mist);border-radius:8px;padding:14px 16px;font-size:15px;margin-top:18px}.wa small{display:block;color:var(--mute);margin-bottom:4px;font-size:13px}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}.facts{display:none}}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}.card .days button{font-size:13px}.tm button{font-size:15px}}
+</style>
+<section class="hero"><div class="in">
+  <div>
+    <h1>احجز موعدك بأقل من دقيقة</h1>
+    <p class="lead">أسنان وجلدية وتجميل بمكان واحد. اختار الخدمة والوقت، وموعدك بيتأكد مباشرة.</p>
+    <ul class="facts"><li><b>الدوام</b><span>السبت للخميس، 10 لـ 6</span></li><li><b>الحجز</b><span>أونلاين، 24 ساعة</span></li><li><b>التذكير</b><span>واتساب قبل بيوم</span></li></ul>
+  </div>
+  <div class="card" aria-live="polite">
+    <form id="bk" novalidate>
+      <h2>حجز موعد</h2>
+      <label for="svc">الخدمة</label><select class="f" id="svc"></select>
+      <span class="lab">اليوم</span><div class="days" id="days"></div>
+      <span class="lab" id="key"></span><div class="tm" id="tm" role="group" aria-labelledby="key"></div>
+      <div class="two"><div><label for="nm">الاسم الكامل</label><input class="f" id="nm" autocomplete="off"></div>
+      <div><label for="ph">رقم الموبايل</label><input class="f num" id="ph" inputmode="tel" autocomplete="off" placeholder="07XXXXXXXX"></div></div>
+      <p class="sum" id="sum"></p>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn">أكّد الموعد</button>
+    </form>
+    <div id="done" hidden></div>
+  </div>
+</div></section>
+
+<style>
+.svl{margin-top:28px;border-top:1px solid var(--line)}
+.sv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto auto;gap:6px 22px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.sv h3{font-size:21px;color:var(--pri)}.sv .pr{font-weight:500;white-space:nowrap}
+.sv button{min-height:44px;padding:0 18px;background:none;border:1px solid var(--pri);border-radius:4px;color:var(--pri);font-weight:500}.sv button:hover{background:var(--pri);color:#fff}
+.docs{background:var(--mist)}.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:28px}
+.dr{display:flex;gap:20px;align-items:center}.dr svg{width:120px;height:140px;flex:none}.dr h3{font-size:25px}
+footer{background:var(--pri);color:#d9e8e9}footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}footer h3{color:#fff;font-size:21px;margin-bottom:4px}
+footer .in.by{display:block;margin-top:32px;font-size:14px}.by a{color:#fff}
+@media(max-width:700px){.sv{grid-template-columns:minmax(0,1fr) auto}.sv p{grid-row:2;grid-column:1/-1}.sv .pr{grid-row:1}.sv button{grid-column:1/-1}.dg,footer .in{grid-template-columns:minmax(0,1fr)}.dr svg{width:92px;height:110px}}
+</style>
+<section class="band"><div class="in"><h2>الخدمات وأسعارها</h2><div class="svl" id="svl"></div></div></section>
+<section class="band docs"><div class="in"><h2>مين رح يستقبلك</h2><div class="dg" id="dg"></div></div></section>
+<footer class="band"><div class="in">
+  <div><h3>الدوام</h3><p>السبت للخميس، من 10 الصبح لـ 6 المسا<br>الجمعة عطلة</p></div>
+  <div><h3>الموقع</h3><p>عمّان الغربية (عنوان مثال)<br>في موقف خاص للمراجعين</p></div>
+  <div><h3>التأمين</h3><p>اسألنا عن شركتك بالمحادثة قبل ما تيجي</p></div>
+</div><p class="in by">نظام تجريبي من تطوير مهند الزغموري، <a href="https://mohannadzag.github.io">mohannadzag.github.io</a></p></footer>
+
+<style>
+#open{position:fixed;inset-inline-end:18px;bottom:18px;z-index:8;box-shadow:0 6px 24px #182a2e55;border:1px solid #5f8790}
+@media(max-width:700px){#open span{display:none}}
+.chat{position:fixed;inset-inline-end:18px;bottom:18px;z-index:9;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 90px));background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 60px #182a2e66}
+.chat .t{background:var(--pri);color:#fff;padding:12px 16px;display:flex;align-items:center}.chat .t b{flex:1;font-size:17px}
+.chat .t button{width:44px;height:44px;background:none;border:0;color:#fff;font-size:26px;line-height:1}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:9px;background:var(--mist)}
+.m{max-width:84%;padding:9px 14px;border-radius:12px;background:#fff;align-self:flex-start;white-space:pre-line;font-size:15px}
+.m.u{align-self:flex-end;background:var(--pri);color:#fff}
+.qs{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 0}.qs button{min-height:44px;border:1px solid #a9c0c3;background:#fff;border-radius:4px;padding:0 12px;font-size:14px;color:var(--pri)}
+.chat form{display:flex;gap:8px;padding:10px 12px}.chat .btn{padding:0 16px}.chat small{padding:0 12px 10px;color:var(--mute);font-size:13px;line-height:1.5}
+</style>
+<button class="btn" id="open">اسأل<span> أو احجز بالمحادثة</span></button>
+<section class="chat" id="chat" hidden aria-label="محادثة العيادة">
+  <div class="t"><b>استقبال أقحوان</b><button id="shut" aria-label="سكّر المحادثة">×</button></div>
+  <div class="log" id="log" aria-live="polite"></div><div class="qs" id="qs"></div>
+  <form id="cf"><input class="f" id="cq" autocomplete="off" aria-label="رسالتك" placeholder="اكتب رسالتك"><button class="btn">ابعت</button></form>
+  <small>ردود الديمو محضّرة. بالنسخة الفعلية المساعد بيرد بالذكاء الاصطناعي من معلومات عيادتك.</small>
+</section>
+</main>
+
+<main id="dash" hidden>
+<style>
+#dash{background:var(--mist);min-height:100vh}#dash .band{padding-top:30px}
+.hd{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0;background:var(--pri);color:#fff;border-radius:6px}
+.kp div{padding:16px 20px}.kp b{font:600 36px/1.2 "El Messiri",Tahoma,serif;display:block}.kp span{color:#d9e8e9;font-size:14px;line-height:1.5;display:block}.kp .hi b{color:#a5e3d3}
+.cols{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px}.box+.box{margin-top:18px}.box h3{font-size:22px;margin-bottom:8px}
+.tb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.tb h3{flex:1 0 auto;margin:0}.tb .f{flex:1 1 180px;max-width:260px}
+.rw{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.rw .h{font-weight:500}.rw small{display:block;color:var(--mute);font-size:13.5px;line-height:1.5}
+.rw .ac{display:flex;gap:6px;align-items:center}.rw .ac button,.w button{min-height:44px;padding:0 12px;background:#fff;border:1px solid #a9c0c3;border-radius:4px;font-size:14px;color:var(--pri)}
+.rw .st{font-size:14px;font-weight:500;color:var(--ok)}.rw.new{background:#e4f3ec}.rw.fr{color:var(--mute)}
+.rw form{grid-column:2/-1;display:flex;gap:8px}
+.dn{margin:16px 0 2px;color:var(--pri);font-weight:500}
+.w{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}.w small{display:block;color:var(--mute);font-size:13.5px}
+.br{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px;padding:5px 0}.br i{display:block;height:14px;background:var(--soft);border-radius:2px;overflow:hidden}.br i::before{content:"";display:block;height:100%;width:var(--w);background:var(--pri2)}
+.toast{position:fixed;bottom:18px;inset-inline:18px;margin:auto;max-width:460px;background:var(--ink);color:#fff;padding:13px 18px;border-radius:6px;z-index:20;text-align:center}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rw{grid-template-columns:48px minmax(0,1fr)}.rw .ac{grid-column:2}}
+</style>
+<div class="band"><div class="in">
+  <div class="hd"><div><h2 id="dt"></h2><p class="mute">أي حجز من الموقع أو المحادثة بيظهر هون مباشرة</p></div><div class="days" id="dd"></div></div>
+  <div class="kp" id="kp"></div>
+  <div class="cols">
+    <section class="box"><div class="tb"><h3>جدول المواعيد</h3><input class="f" id="fs" placeholder="دوّر على مريض" aria-label="دوّر على مريض"></div><div id="ls"></div></section>
+    <div>
+      <section class="box"><h3>التذكيرات</h3><p id="rm"></p><button class="btn" id="rb" style="margin-top:12px;width:100%">ابعت التذكيرات</button></section>
+      <section class="box"><h3>قائمة الانتظار</h3><p class="mute">إذا انلغى موعد، بتعبّي مكانه بكبسة</p><div id="wl"></div></section>
+      <section class="box"><h3>امتلاء الأيام</h3><div id="wk"></div></section>
+    </div>
+  </div>
+</div></div>
+</main>
+<p class="toast" id="toast" role="status" hidden></p>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=['10:00','10:45','11:30','12:15','1:00','2:00','2:45','3:30','4:15','5:00'];
+const DR=[{n:'د. لارا',r:'أسنان وابتسامة',t:'بتبلّش بالشرح قبل أي إجراء، وبتعطيك الخطة والكلفة مكتوبة.',h:'#3b1a16'},{n:'د. سامر',r:'جلدية وتجميل',t:'بيفضّل النتيجة الطبيعية، والخطوات القليلة اللي إلها داعي.',h:'#1d1a22'}];
+const S=[['كشف أسنان',15,30,0,'فحص كامل وخطة علاج مكتوبة'],['تنظيف وتلميع',30,45,0,'إزالة الجير والتصبغات'],['تبييض أسنان',140,45,0,'جلسة وحدة بالعيادة'],['استشارة جلدية',25,30,1,'تشخيص وروتين يناسب بشرتك'],['تنظيف بشرة عميق',40,45,1,'تنظيف وترطيب حسب نوع البشرة'],['جلسة ليزر',45,30,1,'إزالة شعر، السعر للمنطقة الوحدة']].map(([n,p,m,d,x])=>({n,p,m,d,x}));
+const D=[];{const d=new Date();d.setHours(0,0,0,0);while(D.length<6){if(d.getDay()!==5)D.push(new Date(d));d.setDate(d.getDate()+1)}}
+const L='ar-JO-u-nu-latn',f=(d,o)=>d.toLocaleDateString(L,o),isT=d=>d.toDateString()===new Date().toDateString();
+const wd=d=>isT(d)?'اليوم':f(d,{weekday:'long'}),long=d=>f(d,{weekday:'long',day:'numeric',month:'long'});
+const N=['رنا خ.','يزن م.','دانا ع.','عمر س.','لينا ح.','فارس ط.','هبة ن.','زيد ق.','سلمى ر.','كريم ب.','جود ش.','ميس ف.'];
+let B=[],id=0;const src=['من الموقع','من المحادثة','بالتلفون'];
+D.forEach((d,i)=>DR.forEach((_,k)=>T.forEach((t,j)=>{if((i*7+k*5+j*3)%10<[8,6,5,4,3,2][i]){const o=S.filter(s=>s.d===k);B.push({id:++id,d:i,k,t,s:o[(i+j)%3].n,n:N[(i*5+k*3+j)%12],o:src[(i+j+k)%3],late:(i+j+k)%3<2&&(j+i)%2===0,ok:(j+k)%3!==0})}})));
+let W=[{n:'سوار ج.',k:0,s:'تنظيف وتلميع'},{n:'أنس د.',k:1,s:'استشارة جلدية'},{n:'تالا و.',k:0,s:'كشف أسنان'}];
+const at=(d,k,t)=>B.find(b=>b.d===d&&b.k===k&&b.t===t),open=(d,k)=>T.filter(t=>!at(d,k,t));
+const first=D.findIndex(d=>!isT(d));
+let q={s:0,d:first,t:null},view=0,rem=new Set,adding=null,tm;
+const book=(d,k,t,s,n,o)=>{const h=new Date().getHours();const b={id:++id,d,k,t,s,n,o,late:o!=='بالتلفون'&&(h<10||h>=18),ok:true,fresh:true};B.push(b);return b};
+const toast=x=>{const e=$('toast');e.textContent=x;e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,3800)};
+const dayBtns=(sel,from)=>D.map((d,i)=>i<from?'':`<button type="button" data-d="${i}" aria-pressed="${i===sel}">${wd(d)}<b>${f(d,{day:'numeric',month:'numeric'})}</b></button>`).join('');
+
+$('svc').innerHTML=S.map((s,i)=>`<option value="${i}">${s.n}، ${s.p} دينار</option>`).join('');
+$('svl').innerHTML=S.map((s,i)=>`<div class="sv"><h3>${s.n}</h3><p class="mute">${s.x}، ${s.m} دقيقة</p><span class="pr">${s.p} دينار</span><button data-s="${i}">احجز</button></div>`).join('');
+$('dg').innerHTML=DR.map((d,i)=>`<div class="dr"><svg viewBox="0 0 120 140" aria-hidden="true"><path d="M0 140V60a60 60 0 0 1 120 0v80z" fill="#cfe0e1"/>${i?'':`<path d="M34 104V58a26 28 0 0 1 52 0v46z" fill="${d.h}"/>`}<path d="M12 140c2-26 20-34 48-34s46 8 48 34z" fill="#fff"/><path d="M50 84h20v22l-10 12-10-12z" fill="#d49a80"/><ellipse cx="60" cy="66" rx="19" ry="23" fill="#e6b196"/><path d="${i?'M39 62c-3-26 12-32 24-30 14 1 22 11 18 30-3-9-8-13-20-13s-19 4-22 13z':'M40 64c0-22 10-30 21-30s20 9 20 30c-6-5-12-9-15-17-5 9-15 14-26 17z'}" fill="${d.h}"/><path d="M50 107l10 13 10-13 7 3-17 26-17-26z" fill="#2f6b75"/></svg><div><h3>${d.n}</h3><b>${d.r}</b><p class="mute">${d.t}</p></div></div>`).join('');
+
+function site(){
+  const s=S[q.s];if(q.t&&at(q.d,s.d,q.t))q.t=null;
+  $('svc').value=q.s;$('days').innerHTML=dayBtns(q.d,first);
+  const o=open(q.d,s.d);
+  $('tm').innerHTML=T.map(t=>{const y=o.includes(t);return `<button type="button" data-t="${t}" ${y?'':'disabled'} aria-pressed="${q.t===t}" aria-label="الساعة ${t}${y?'':'، محجوز'}">${t}</button>`}).join('');
+  $('key').textContent=`الساعة (${o.length} فاضية)`;
+  $('sum').innerHTML=q.t?`<b>${s.n}، ${s.p} دينار</b>${long(D[q.d])} الساعة <span class="num">${q.t}</span>، مع ${DR[s.d].n}`:'اختار الساعة اللي بتناسبك من فوق.';
+}
+const reset=()=>{$('done').hidden=true;$('bk').hidden=false};
+$('svc').onchange=e=>{q.s=+e.target.value;q.t=null;reset();site()};
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){q.d=+b.dataset.d;q.t=null;reset();site()}};
+$('tm').onclick=e=>{const b=e.target.closest('button');if(!b)return;q.t=b.dataset.t;$('err').textContent='';site();$('tm').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+$('svl').onclick=e=>{const b=e.target.closest('button');if(b){q.s=+b.dataset.s;q.t=null;reset();site();scrollTo(0,0)}};
+$('bk').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim(),p=$('ph').value.replace(/\D/g,''),s=S[q.s];
+  const m=!q.t?'اختار الساعة أول.':n.length<2?'اكتب اسمك عشان نأكّد الموعد.':!/^07\d{8}$/.test(p)?'رقم الموبايل لازم يكون 10 أرقام ويبلّش بـ 07.':'';
+  $('err').textContent=m;if(m)return;
+  const b=book(q.d,s.d,q.t,s.n,n,'من الموقع');view=q.d;$('bk').reset();$('bk').hidden=true;
+  $('done').innerHTML=`<h2>موعدك تأكّد يا ${esc(n.split(' ')[0])}</h2><p>${s.n} مع ${DR[s.d].n}<br>${long(D[b.d])}، الساعة <span class="num">${b.t}</span></p><div class="wa"><small>هيك بتوصل الرسالة للمريض (معاينة)</small>أهلين ${esc(n.split(' ')[0])}، موعدك بعيادات أقحوان تأكّد: ${s.n}، ${long(D[b.d])} الساعة <span class="num">${b.t}</span>. رح نذكّرك قبل بيوم.</div><button class="btn" id="go">شوفه بلوحة العيادة</button><button class="btn lite" id="again">احجز موعد تاني</button>`;
+  $('done').hidden=false;scrollTo(0,Math.max(0,$('done').parentElement.getBoundingClientRect().top+scrollY-84));q.t=null;site();$('go').onclick=()=>show(1);$('again').onclick=()=>{reset();scrollTo(0,0)}};
+
+function dash(){
+  $('dt').textContent=(isT(D[view])?'اليوم، ':'')+long(D[view]);$('dd').innerHTML=dayBtns(view,0);
+  const x=B.filter(b=>b.d===view),fs=$('fs').value.trim();
+  $('kp').innerHTML=[[x.length,'موعد من أصل 20'],[x.filter(b=>b.ok).length,'مؤكّد'],[x.filter(b=>!b.ok).length,'بانتظار التأكيد'],[x.filter(b=>b.late).length,'انحجزوا والعيادة مسكّرة',1]].map(([n,l,h])=>`<div class="${h?'hi':''}"><b>${n}</b><span>${l}</span></div>`).join('');
+  $('ls').innerHTML=DR.map((d,k)=>`<p class="dn">${d.n}، ${d.r}</p>`+T.map(t=>{const b=at(view,k,t),key=k+'|'+t;
+    if(!b)return fs?'':`<div class="rw fr"><span class="h num">${t}</span><span>فاضي</span>${adding===key?`<form data-add="${key}"><input class="f" id="an" aria-label="اسم المريض" placeholder="اسم المريض"><button class="btn">أضف</button></form>`:`<span class="ac"><button data-open="${key}">أضف موعد</button></span>`}</div>`;
+    if(fs&&!b.n.includes(fs))return'';
+    return `<div class="rw${b.fresh?' new':''}"><span class="h num">${t}</span><span><b>${esc(b.n)}</b><small>${b.s}، ${b.o}${b.late?' بعد الدوام':''}</small></span><span class="ac">${b.ok?'<span class="st">مؤكّد</span>':`<button data-ok="${b.id}">أكّد</button>`}<button data-x="${b.id}">إلغاء</button></span></div>`}).join('')).join('')||'';
+  if(fs&&!$('ls').querySelector('.rw'))$('ls').innerHTML='<p class="mute">ما في مريض بهالاسم بهاليوم. جرّب يوم تاني.</p>';
+  const sent=rem.has(view);$('rm').textContent=sent?`انبعت ${x.length} تذكير لمواعيد ${wd(D[view])} (محاكاة).`:`${x.length} مريض عندهم موعد ${wd(D[view])}. التذكير بيوصلهم واتساب مع زر تأكيد أو إلغاء.`;
+  $('rb').disabled=sent;$('rb').textContent=sent?'انبعتوا':'ابعت التذكيرات';$('rb').style.opacity=sent?.5:1;
+  $('wl').innerHTML=W.length?W.map((w,i)=>{const t=open(view,w.k)[0];return `<div class="w"><span><b>${w.n}</b><small>${w.s}</small></span>${t?`<button data-w="${i}">احجزله <span class="num">${t}</span></button>`:'<small>اليوم مليان</small>'}</div>`}).join(''):'<p style="margin-top:8px">القائمة فاضية، الكل أخد موعد.</p>';
+  $('wk').innerHTML=D.map((d,i)=>{const p=B.filter(b=>b.d===i).length*5;return `<div class="br"><span>${wd(d)}</span><i style="--w:${p}%"></i><span class="num">${p}%</span></div>`}).join('');
+}
+$('dd').onclick=e=>{const b=e.target.closest('button');if(b){view=+b.dataset.d;adding=null;dash()}};
+$('fs').oninput=dash;
+$('rb').onclick=()=>{rem.add(view);dash();toast('انبعتت التذكيرات (محاكاة، ما وصل إشي لحدا)')};
+$('wl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=W.splice(+b.dataset.w,1)[0],t=open(view,w.k)[0];book(view,w.k,t,w.s,w.n,'بالتلفون');dash();toast(`${w.n} أخد موعد الساعة ${t}`)};
+$('ls').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset;
+  if(g.ok){B.find(x=>x.id==g.ok).ok=true;dash()}
+  else if(g.x){const x=B.find(x=>x.id==g.x);B=B.filter(y=>y!==x);dash();toast(`انلغى موعد ${x.n}. الساعة ${x.t} صارت فاضية.`)}
+  else if(g.open){adding=g.open;dash();$('an').focus()}};
+$('ls').onsubmit=e=>{e.preventDefault();const n=$('an').value.trim();if(!n)return;const[k,t]=e.target.dataset.add.split('|');book(view,+k,t,S.find(s=>s.d==k).n,n,'بالتلفون');adding=null;dash();toast('انضاف الموعد')};
+function show(v){$('site').hidden=!!v;$('dash').hidden=!v;$('vSite').setAttribute('aria-pressed',!v);$('vDash').setAttribute('aria-pressed',!!v);v?dash():site();scrollTo(0,0)}
+$('vSite').onclick=()=>show(0);$('vDash').onclick=()=>show(1);
+
+let c=null;const say=(x,u)=>{const e=document.createElement('div');e.className='m'+(u?' u':'');e.textContent=x;$('log').append(e);$('log').scrollTop=1e6};
+const opts=a=>$('qs').innerHTML=a.map(x=>`<button type="button">${esc(x)}</button>`).join('');
+const base=['احجز موعد','الأسعار','الدوام','وين موقعكم؟'];
+const norm=x=>x.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const near=k=>{const r=[];for(let d=first;d<D.length&&r.length<3;d++)for(const t of open(d,k).filter((_,i)=>i%3===0)){if(r.length<3)r.push({d,t,l:`${wd(D[d])} ${t}`})}return r};
+function slots(){c.o=near(S[c.s].d);c.st='slot';say(`${S[c.s].n} بـ ${S[c.s].p} دينار مع ${DR[S[c.s].d].n}. هاي أقرب مواعيد، أي واحد بيناسبك؟`);opts(c.o.map(x=>x.l))}
+function bot(x){
+  const n=norm(x),si=S.findIndex(s=>n.includes(norm(s.n))||norm(s.n).split(' ').some(w=>w.length>4&&n.includes(w)));
+  if(/(وجع|الم |بيوجع|نزيف|ورم|تورم|حساسيه)/.test(n+' ')){c=null;say('سلامتك. هاد بدّه يشوفه الطبيب، وما بقدر أشخّص من المحادثة. إذا الألم قوي أو في نزيف أو انتفاخ، روح للطوارئ. وإذا بتقدر تستنى، بحجزلك أقرب كشف.');return opts(['كشف أسنان','استشارة جلدية'])}
+  if(/(الغي|بطلت|خلص انسي)/.test(n)){c=null;say('تمام، ما حجزت إشي. إذا بدك إشي تاني أنا هون.');return opts(base)}
+  if(c?.st==='name'){if(x.length<2||/\d/.test(x)){say('اكتبلي اسمك لو سمحت.');return}c.n=x;c.st='ph';say(`أهلين ${x.split(' ')[0]}. شو رقم موبايلك؟`);return opts([])}
+  if(c?.st==='ph'){const p=x.replace(/\D/g,'');if(!/^07\d{8}$/.test(p)){say('الرقم لازم يكون 10 أرقام ويبلّش بـ 07. جرّب مرة تانية.');return}
+    const s=S[c.s];if(at(c.d,s.d,c.t)){say('هالموعد انحجز قبل شوي.');return slots()}
+    book(c.d,s.d,c.t,s.n,c.n,'من المحادثة');view=c.d;say(`تأكّد موعدك: ${s.n}، ${long(D[c.d])} الساعة ${c.t}. رح نذكّرك قبل بيوم.`);c=null;site();return opts(['شوفه بلوحة العيادة','احجز موعد'])}
+  if(c?.st==='slot'){const o=c.o.find(o=>n.includes(norm(o.l))||n.includes(o.t));if(o){Object.assign(c,{d:o.d,t:o.t,st:'name'});say('ممتاز. باسم مين الموعد؟');return opts([])}}
+  if(/لوحه العياده/.test(n)){$('shut').click();return show(1)}
+  if(si>=0){c={s:si};return slots()}
+  if(/(تامين)/.test(n)){say('بدنا نتأكد من شركتك أول. بالنسخة الفعلية بينحوّل سؤالك لموظف الاستقبال.');return opts(base)}
+  if(/(سعر|اسعار|قديش|(^| )ب?كم( |$))/.test(n)){say(S.map(s=>`${s.n}: ${s.p} دينار`).join('\n'));return opts(S.slice(0,3).map(s=>s.n).concat('استشارة جلدية'))}
+  if(/(حجز|احجز|موعد|بكرا|اليوم)/.test(n)){c={st:'svc'};say('أكيد. شو الخدمة اللي بدك إياها؟');return opts(S.map(s=>s.n))}
+  if(/(دوام|فاتح|مسكر|ساعه|متي|الجمعه)/.test(n)){say('من السبت للخميس، 10 الصبح لـ 6 المسا. الجمعة عطلة، بس بتقدر تحجز من هون بأي وقت.');return opts(base)}
+  if(/(وين|موقع|عنوان|موقف|صفه)/.test(n)){say('إحنا بعمّان الغربية (عنوان مثال)، وفي موقف خاص للمراجعين.');return opts(base)}
+  if(/(مرحبا|هلا|سلام|صباح|مسا)/.test(n)){say('أهلاً وسهلاً. كيف بقدر أساعدك؟');return opts(base)}
+  if(/(شكرا|يسلمو|يعطيك)/.test(n)){say('على راسي، بنستناك.');return opts(base)}
+  say('ما بدي أعطيك معلومة غلط. بقدر أساعدك بالحجز والأسعار والدوام والموقع، وغير هيك بيرد عليك موظف الاستقبال.');opts(base)
+}
+const send=x=>{x=x.trim();if(!x)return;say(x,1);$('cq').value='';setTimeout(()=>bot(x),350)};
+$('open').onclick=()=>{$('chat').hidden=false;$('open').hidden=true;if(!$('log').children.length){say('أهلاً بعيادات أقحوان. بتقدر تسألني أو تحجز موعدك من هون.');opts(base)}if(innerWidth>700)$('cq').focus()};
+$('shut').onclick=()=>{$('chat').hidden=true;$('open').hidden=false};
+$('cf').onsubmit=e=>{e.preventDefault();send($('cq').value)};$('qs').onclick=e=>{const b=e.target.closest('button');if(b)send(b.textContent)};
+site();
+}
+</script>
+</body>
+</html>
