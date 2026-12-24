@@ -173,6 +173,13 @@ details li::before{background:var(--teal)}
 .links a:hover{color:var(--orange)}
 .soon{background:var(--teal);border-color:var(--teal);color:var(--navy);font-weight:700}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--orange)}
+.try{display:flex;flex-direction:column;gap:14px}
+.try h3{font:800 20px/1.5 var(--f-display)}
+.try .feat{padding:0;overflow:hidden;gap:0}
+.try img{display:block;width:100%;height:auto;border-bottom:2px solid var(--navy)}
+.try .txt{padding:20px;display:flex;flex-direction:column;gap:12px}
+.try h4{font:700 18px/1.5 var(--f-body)}
+.try .btn{align-self:flex-start}
 </style>
 </head>
 <body>
@@ -195,6 +202,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--o
   <div class="tabs" role="tablist" aria-label="أقسام الصفحة"><button type="button" role="tab" id="tab-about" aria-controls="p-about" aria-selected="true" data-tab="about">نبذة</button><button type="button" role="tab" id="tab-experience" aria-controls="p-experience" aria-selected="false" data-tab="experience">الخبرة</button><button type="button" role="tab" id="tab-projects" aria-controls="p-projects" aria-selected="false" data-tab="projects">المشاريع</button><button type="button" role="tab" id="tab-stack" aria-controls="p-stack" aria-selected="false" data-tab="stack">التقنيات</button><button type="button" role="tab" id="tab-content" aria-controls="p-content" aria-selected="false" data-tab="content">المحتوى</button></div>
   <section class="panel" id="p-about" role="tabpanel" aria-labelledby="tab-about">
     <h2>ببني أنظمة ويب، <em>وبربطها بالـAI.</em></h2>
+    <div class="try" id="demos">
+      <h3>أنظمة جاهزة للتجربة</h3>
+      <div class="feat">
+        <a href="demos/clinic/" tabindex="-1" aria-hidden="true"><img src="demos/clinic/preview.jpg" width="1200" height="640" alt=""></a>
+        <div class="txt">
+          <h4>نظام حجز للعيادات</h4>
+          <p>المريض بيحجز لحاله بأي وقت، والعيادة بتشوف المواعيد والتذكيرات وقائمة الانتظار بلوحة وحدة. بينعمل باسم عيادتك وألوانك.</p>
+          <a class="btn primary" href="demos/clinic/">جرّب الديمو</a>
+          <p class="cap">ديمو لعيادة وهمية، وبياناته مثال.</p>
+        </div>
+      </div>
+    </div>
     <div class="rows"><div class="row"><h3>ربط الـAI بأنظمة شغّالة</h3><p>chatbots ومزايا ذكية جوّا تطبيقات موجودة.</p></div><div class="row"><h3>أنظمة backend بتتحمّل</h3><p>PHP و Laravel و APIs لضغط حقيقي.</p></div><div class="row"><h3>قيادة واستشارات تقنية</h3><p>فرق تطوير، architecture، وتحديث أنظمة قديمة.</p></div></div></section>
   <section class="panel" id="p-experience" role="tabpanel" aria-labelledby="tab-experience">
     <h2>من مطوّر لمدير تطوير، <em>لمستشار AI.</em></h2>
