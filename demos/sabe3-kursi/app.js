@@ -57,7 +57,8 @@ const label=()=>{const d=all[ids[top0]],n=d&&have(d.id);$('#add').disabled=!!d&&
 // ——— القائمة
 const row=id=>{const d=all[id],n=have(id);return`<div class="row${gone(id)?' gone':''}" data-id="${id}"><button data-go="dish/${id}" aria-label="افتح ${d.n}"><img src="${src(id)}" alt=""></button><div><h4>${d.n}</h4><p>${d.t}</p>${gone(id)?'<span class="soldtag">خلص اليوم</span>':`<strong>${jd(d.p)}</strong>`}</div><div class="qty">${n?`<b style="padding:0 12px">${n}</b>`:''}<button class="plus" data-put="${id}" aria-label="ضيف ${d.n}">+</button></div></div>`};
 const live=s=>M[s].items.filter(d=>!gone(d.id));
-const list=()=>{const m=M[sec];$('#list').innerHTML=`<h3>كل ال${m.name}</h3>${live(sec).map(d=>row(d.id)).join('')||'<p>خلص كل القسم اليوم.</p>'}<p class="foot">سابع كرسي مطعم وهمي للتجربة · الأسعار مثال<br>${again()}${by}</p>`;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===sec))};
+let shown=[];
+const list=()=>{const m=M[sec];shown=[...S.out];$('#list').innerHTML=`<h3>كل ال${m.name}</h3>${live(sec).map(d=>row(d.id)).join('')||'<p>خلص كل القسم اليوم.</p>'}<p class="foot">سابع كرسي مطعم وهمي للتجربة · الأسعار مثال<br>${again()}${by}</p>`;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===sec))};
 $('#tabs').innerHTML=SEC.map(s=>`<button role="tab" data-s="${s}">${M[s].name}</button>`).join('');
 const section=(s,pick=0)=>{if(busy)return;sec=s;list();if(!live(s).length){ids=[];spin.innerHTML='';els=[];top0=-1;return}const l=live(s).map(d=>d.id),fill=()=>{build(l,-pick*360/l.length);land(120)};
  if(calm){fill();return}busy=true;const o={duration:260,fill:'forwards'};
@@ -79,7 +80,7 @@ const route=()=>{clearInterval(timer);if($('#sheet').open)$('#sheet').close();co
  if(view==='menu')timer=setInterval(vanish,8000);
  document.title={home:'سابع كرسي',menu:'المنيو · سابع كرسي',dish:(all[x]||{}).n+' · سابع كرسي',book:'احجز كرسيك · سابع كرسي',track:'طلبك · سابع كرسي',admin:'لوحة المطعم · سابع كرسي'}[view];count()};
 let last0=null;
-const vanish=async()=>{const was=S.out.join();await S.refresh();if(S.out.join()===was||view!=='menu')return;const hit=[...document.querySelectorAll('#list .row')].filter(e=>gone(e.dataset.id)&&!was.split(',').includes(e.dataset.id));
+const vanish=async()=>{const was=shown;await S.refresh();if(S.out.join()===was.join()||view!=='menu')return;const hit=[...document.querySelectorAll('#list .row')].filter(e=>gone(e.dataset.id)&&!was.includes(e.dataset.id));
  if(!calm)await Promise.all(hit.map(e=>{const h=e.offsetHeight;e.style.overflow='hidden';return e.animate([{height:h+'px',opacity:1},{height:h+'px',opacity:0,transform:'translateX(-60px)',offset:.55},{height:0,opacity:0,padding:0}],{duration:620,easing:'ease-in-out',fill:'forwards'}).finished}));if(view==='menu')section(sec)};
 
 // ——— صفحة الصحن
