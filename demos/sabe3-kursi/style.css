@@ -106,3 +106,4 @@ label.f{display:block;margin-top:14px;font-weight:700;font-size:15px}label.f inp
 @media(max-width:480px){.head{padding:10px 12px;gap:0}.head .logo{font-size:27px}.head button:not(.logo){padding:0 10px;font-size:15px}}
 @media(max-width:899px){.hero{height:min(43svh,420px)}#plate{width:min(68vw,37svh,360px)}.dish2 .cream{padding-bottom:20px}.buy{position:sticky;bottom:0;background:var(--cream);padding:12px 0 14px;margin-top:14px;z-index:4}}
 .site a,.foot a{display:inline-block;min-height:44px;line-height:44px;font-weight:700;color:inherit;text-decoration:underline}#pay .note{text-align:start}
+#homeby{font-size:14px}#homeby a,#homeby button,.foot button{display:inline-block;min-height:44px;line-height:44px;font-weight:700;color:inherit;text-decoration:underline;margin:0 8px}#sit{bottom:max(6px,1svh)}

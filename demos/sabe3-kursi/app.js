@@ -3,6 +3,7 @@ const M=MENU,S=Store,all=S.items,SEC=['mezze','grill','sweet','drink'];
 const HOME=['hummus','labneh','mhammara','qara','jazar','khubz','syakh'];
 const $=(q,r=document)=>r.querySelector(q),src=i=>`img/${i}.webp`,jd=x=>x.toFixed(2)+' د',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num2=s=>s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776);
 const app=$('#app'),stage=$('#stage'),table=$('#table'),spin=$('#spin'),flip=$('#flip'),page=$('#page');
 let view='',sec='mezze',ids=HOME,r=0,goal=null,vel=0,drag=null,top0=-1,els=[],scale=1,busy=false,timer=0;
 // السفرة: كل سطر صحن مع تعديلاته
@@ -14,7 +15,7 @@ const why=e=>WHY[e.why]||'صار خطأ. جرّب كمان مرة.';
 // ——— الطاولة
 const R=325,size=n=>Math.min(262,2*R*Math.sin(Math.PI/n)*.92);
 const plates=list=>{const s=size(Math.max(list.length,4));return list.map((id,i)=>`<div class="dish" data-i="${i}"><button style="left:${-s/2}px;top:${-s/2}px;width:${s}px;height:${s}px" aria-label="${all[id].n}"><img src="${src(id)}" alt="" draggable="false"></button></div>`).join('')};
-const step=()=>360/ids.length;
+const step=()=>360/(ids.length||1);
 const pose=()=>{const st=step();els.forEach((e,i)=>{const a=i*st+r;e.style.transform=`rotate(${a}deg) translateY(${-R}px) rotate(${-a}deg)`});
  const t=((Math.round(-r/st)%ids.length)+ids.length)%ids.length;if(t!==top0){top0=t;els.forEach((e,i)=>e.classList.toggle('top',i===t));tell()}};
 const build=(list,from=0)=>{ids=list;spin.innerHTML=plates(list);els=[...spin.children];r=from;goal=null;vel=0;top0=-1;pose()};
@@ -55,9 +56,10 @@ const label=()=>{const d=all[ids[top0]],n=d&&have(d.id);$('#add').disabled=!!d&&
 
 // ——— القائمة
 const row=id=>{const d=all[id],n=have(id);return`<div class="row${gone(id)?' gone':''}" data-id="${id}"><button data-go="dish/${id}" aria-label="افتح ${d.n}"><img src="${src(id)}" alt=""></button><div><h4>${d.n}</h4><p>${d.t}</p>${gone(id)?'<span class="soldtag">خلص اليوم</span>':`<strong>${jd(d.p)}</strong>`}</div><div class="qty">${n?`<b style="padding:0 12px">${n}</b>`:''}<button class="plus" data-put="${id}" aria-label="ضيف ${d.n}">+</button></div></div>`};
-const list=()=>{const m=M[sec];$('#list').innerHTML=`<h3>كل ال${m.name}</h3>${m.items.map(d=>row(d.id)).join('')}<p class="foot">سابع كرسي مطعم وهمي للتجربة · الأسعار مثال<br>${by}</p>`;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===sec))};
+const live=s=>M[s].items.filter(d=>!gone(d.id));
+const list=()=>{const m=M[sec];$('#list').innerHTML=`<h3>كل ال${m.name}</h3>${live(sec).map(d=>row(d.id)).join('')||'<p>خلص كل القسم اليوم.</p>'}<p class="foot">سابع كرسي مطعم وهمي للتجربة · الأسعار مثال<br>${again()}${by}</p>`;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===sec))};
 $('#tabs').innerHTML=SEC.map(s=>`<button role="tab" data-s="${s}">${M[s].name}</button>`).join('');
-const section=(s,pick=0)=>{if(busy)return;sec=s;list();const l=M[s].items.map(d=>d.id),fill=()=>{build(l,-pick*360/l.length);land(120)};
+const section=(s,pick=0)=>{if(busy)return;sec=s;list();if(!live(s).length){ids=[];spin.innerHTML='';els=[];top0=-1;return}const l=live(s).map(d=>d.id),fill=()=>{build(l,-pick*360/l.length);land(120)};
  if(calm){fill();return}busy=true;const o={duration:260,fill:'forwards'};
  flip.animate([{transform:'perspective(2400px) rotateX(0)'},{transform:'perspective(2400px) rotateX(90deg)'}],{...o,easing:'ease-in'}).finished.then(a=>{fill();const b=flip.animate([{transform:'perspective(2400px) rotateX(-90deg)'},{transform:'perspective(2400px) rotateX(0)'}],{...o,duration:380,easing:'cubic-bezier(.2,.9,.3,1.1)'});a.cancel();b.finished.then(()=>{b.cancel();busy=false})})};
 
@@ -65,15 +67,20 @@ const section=(s,pick=0)=>{if(busy)return;sec=s;list();const l=M[s].items.map(d=
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 const head=on=>`<header class="head"><button class="logo" data-go="home">سابع كرسي</button><button data-go="menu">المنيو</button><button data-go="book" class="${on==='book'?'on':''}">الحجز</button><button data-cart>سفرتك <b>${num()}</b></button></header>`;
 const by='<a href="https://ig.me/m/aiwithmohannad" target="_blank" rel="noopener">برمجة مهند · بدّك موقع زيه؟</a>';
-const foot=`<footer class="site">سابع كرسي مطعم وهمي للتجربة · الأسعار مثال<br>${by}<br><button data-go="admin">دخول صاحب المطعم</button></footer>`;
+let mine0='';try{mine0=localStorage.getItem('sabe3-last')||''}catch(e){}
+const again=()=>mine0?`<button data-go="track/${esc(mine0)}">تابع طلبك</button>`:'';
+const foot=()=>`<footer class="site">سابع كرسي مطعم وهمي للتجربة · الأسعار مثال<br>${again()}${by}<br><button data-go="admin">دخول صاحب المطعم</button></footer>`;
 const route=()=>{clearInterval(timer);if($('#sheet').open)$('#sheet').close();const [v,x]=(location.hash.slice(1)||'home').split('/'),old=view;
  view=['home','menu','dish','book','track','admin'].includes(v)?v:'home';if(view==='dish'&&!all[x])view='menu';
  const st=view==='home'||view==='menu';stage.hidden=!st;page.hidden=st;app.classList.toggle('on-menu',view==='menu');$('#list').hidden=view!=='menu';scrollTo(0,0);
- if(view==='menu'){fit();if(old==='dish'&&last0)sec=all[last0].s;busy=false;section(sec,Math.max(0,M[sec].items.findIndex(d=>d.id===last0)))}
- else if(view==='home'){fit();build(HOME);land(250)}
+ if(view==='menu'){fit();if(old==='dish'&&last0)sec=all[last0].s;busy=false;section(sec,Math.max(0,live(sec).findIndex(d=>d.id===last0)))}
+ else if(view==='home'){$('#homeby').innerHTML=again()+by;fit();build(HOME);land(250)}
  else({dish,book,track,admin})[view](x);
+ if(view==='menu')timer=setInterval(vanish,8000);
  document.title={home:'سابع كرسي',menu:'المنيو · سابع كرسي',dish:(all[x]||{}).n+' · سابع كرسي',book:'احجز كرسيك · سابع كرسي',track:'طلبك · سابع كرسي',admin:'لوحة المطعم · سابع كرسي'}[view];count()};
 let last0=null;
+const vanish=async()=>{const was=S.out.join();await S.refresh();if(S.out.join()===was||view!=='menu')return;const hit=[...document.querySelectorAll('#list .row')].filter(e=>gone(e.dataset.id)&&!was.split(',').includes(e.dataset.id));
+ if(!calm)await Promise.all(hit.map(e=>{const h=e.offsetHeight;e.style.overflow='hidden';return e.animate([{height:h+'px',opacity:1},{height:h+'px',opacity:0,transform:'translateX(-60px)',offset:.55},{height:0,opacity:0,padding:0}],{duration:620,easing:'ease-in-out',fill:'forwards'}).finished}));if(view==='menu')section(sec)};
 
 // ——— صفحة الصحن
 const dish=id=>{last0=id;const d=all[id],l={id,no:[],plus:[],q:1};let shown=d.p;
@@ -103,7 +110,7 @@ const now=()=>{const d=new Date();return d.toTimeString().slice(0,5)};
 const book=()=>{const D=days(),live=d=>M.times.filter(t=>d!==D[0].v||t>now());
  const b={day:live(D[0].v).length?D[0].v:D[1].v,table:M.tables[0][0],seats:[7],time:''};b.time=live(b.day).includes('19:00')?'19:00':live(b.day)[0];let taken={},form={name:'',phone:''};
  page.className='page';page.innerHTML=head('book')+`<div class="cream"><div class="wrap bookwrap"><h2>اختار كرسيك</h2><p class="lead">اكبس عالكرسي اللي بدّك ياه، والسابع إلك.</p><div class="bk"><div><div class="strip" id="ds"></div><div class="strip" id="ts"></div><div class="strip" id="bs"></div><div id="floor"></div><div class="key"><span style="--k:#f0c9a4">فاضي</span><span style="--k:var(--sun)">إلك</span><span style="--k:#b9a79b">محجوز</span></div></div>
- <form id="bf" novalidate><label class="f">الاسم<input name="name" autocomplete="name" maxlength="60"></label><label class="f">رقم التلفون<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" dir="ltr" style="text-align:right"></label>${S.server?'':'<p class="note">تجربة: الحجز بيضل على جهازك، وما بيوصل لحدا.</p>'}<p class="err" role="alert"></p><button class="big" id="bgo"></button></form></div></div></div>`+foot;
+ <form id="bf" novalidate><label class="f">الاسم<input name="name" autocomplete="name" maxlength="60"></label><label class="f">رقم التلفون<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" dir="ltr" style="text-align:right"></label>${S.server?'':'<p class="note">تجربة: الحجز بيضل على جهازك، وما بيوصل لحدا.</p>'}<p class="err" role="alert"></p><button class="big" id="bgo"></button></form></div></div></div>`+foot();
  const err=$('#bf .err');
  const paint=()=>{const T=live(b.day);
   $('#ds').innerHTML=D.map(d=>`<button class="opt" data-day="${d.v}" aria-pressed="${d.v===b.day}"${live(d.v).length?'':' disabled'}>${d.n}<small>${d.t}</small></button>`).join('');
@@ -116,7 +123,7 @@ const book=()=>{const D=days(),live=d=>M.times.filter(t=>d!==D[0].v||t>now());
  page.onclick=e=>{const x=e.target.closest('button');if(!x)return;const {day,time,table,seat}=x.dataset;
   if(day){b.day=day;if(!live(day).includes(b.time))b.time=live(day)[0];paint();load()}else if(time){b.time=time;paint();load()}else if(table){b.table=table;b.seats=(taken[table]||[]).includes(7)?[]:[7];paint()}
   else if(seat){const n=+seat;if(x.classList.contains('full')){x.classList.remove('no');void x.offsetWidth;x.classList.add('no');return}const i=b.seats.indexOf(n);i<0?b.seats.push(n):b.seats.splice(i,1);x.classList.toggle('mine',i<0);x.setAttribute('aria-label',`كرسي ${n}، ${i<0?'إلك':'فاضي'}`);btn()}};
- $('#bf').onsubmit=async e=>{e.preventDefault();err.textContent='';const f=e.target,name=f.name.value.trim(),phone=f.phone.value.trim();
+ $('#bf').onsubmit=async e=>{e.preventDefault();err.textContent='';const f=e.target,name=f.name.value.trim(),phone=num2(f.phone.value.trim());
   if(!name){err.textContent=WHY.name;f.elements.name.focus();return}if(phone.replace(/\D/g,'').length<9){err.textContent=WHY.phone;f.phone.focus();return}
   $('#bgo').disabled=true;try{const j=await S.book({...b,seats:[...b.seats].sort(),name,phone});
    page.onclick=null;$('.bookwrap').innerHTML=`<div style="max-width:460px;margin:auto"><h2>كرسيك محجوز</h2><div class="ticket"><h3>${esc(dayName(b.day))}</h3><p>الساعة ${hour(b.time)} · ${esc(M.tables.find(x=>x[0]===b.table)[1])}</p><p>${b.seats.length>1?'الكراسي':'الكرسي'} ${b.seats.sort().join(' و')} · ${esc(name)}</p><div class="code">${esc(j.code)}</div></div><p class="lead" style="text-align:center;margin-top:14px">ورجي الرقم لما توصل.</p><button class="big" data-go="menu">شوف المنيو</button></div>`;scrollTo(0,0)}
@@ -126,7 +133,7 @@ const book=()=>{const D=days(),live=d=>M.times.filter(t=>d!==D[0].v||t>now());
 // ——— متابعة الطلب
 const STEP=['وصلنا طلبك','عم ينطبخ','عالطريق','وصل، صحتين'],STEP2=['وصلنا طلبك','عم ينطبخ','جاهز، تعال خده','استلمته، صحتين'];
 const lineText=l=>{const d=all[l.id],x=[...l.no.map(k=>'بدون '+(d.no.find(o=>o[0]===k)||[,''])[1]),...l.plus.map(k=>'مع '+M.plus[k][0])];return{n:`${l.q>1?l.q+' × ':''}${d.n}`,x:x.join('، ')}};
-const track=c=>{page.className='page';page.innerHTML=head()+`<div class="cream"><div class="wrap"><h2>طلبك</h2><div id="tk"><p class="lead">لحظة…</p></div></div></div>`+foot;page.onclick=null;let was=-1;
+const track=c=>{page.className='page';page.innerHTML=head()+`<div class="cream"><div class="wrap"><h2>طلبك</h2><div id="tk"><p class="lead">لحظة…</p></div></div></div>`+foot();page.onclick=null;let was=-1;
  const load=async()=>{try{const o=await S.track(c);if(view!=='track'||o.status===was)return;was=o.status;const T=o.kind==='pickup'?STEP2:STEP;$('#tk').innerHTML=`<p class="lead">رقم الطلب <b dir="ltr">${esc(o.code)}</b> · ${jd(+o.total)} · الدفع عند الاستلام</p><ol class="road">${T.map((t,i)=>`<li class="${i<=o.status?'ok':''} ${i===+o.status?'now':''}">${t}</li>`).join('')}</ol>${o.lines.map(l=>{const t=lineText(l);return`<div class="card"><header><span>${t.n}</span></header>${t.x?`<p>${t.x}</p>`:''}</div>`}).join('')}`}
   catch(e){if(was<0)$('#tk').innerHTML=`<p class="lead">${e.why==='none'?'ما لقينا طلب بهاد الرقم.':why(e)}</p><button class="big" data-go="menu">ارجع للمنيو</button>`}};load();timer=setInterval(load,4000)};
 
@@ -138,7 +145,7 @@ const admin=async()=>{page.className='page boss';page.onclick=null;page.innerHTM
  const paint=()=>{const B=data.bookings.filter(b=>b.time===time),O=data.orders;
   $('#ds').innerHTML=D.map(d=>`<button class="opt" data-day="${d.v}" aria-pressed="${d.v===day}">${d.n}<small>${d.t}</small></button>`).join('');
   $('#ts').innerHTML=M.times.map(t=>{const n=data.bookings.filter(b=>b.time===t).reduce((a,b)=>a+b.seats.length,0);return`<button class="opt" data-time="${t}" aria-pressed="${t===time}"><span>${hour(t)}</span>${n?`<small>${chairs(n)}</small>`:''}</button>`}).join('');
-  $('#sts').innerHTML=`<div><b>${jd(O.reduce((a,o)=>a+ +o.total,0))}</b>مبيعات الطلبات</div><div><b>${O.length}</b>طلبات</div><div><b>${data.bookings.reduce((a,b)=>a+b.seats.length,0)}</b>كراسي محجوزة</div>`;
+  $('#sts').innerHTML=`<div><b>${jd(O.reduce((a,o)=>a+ +o.total,0))}</b>مبيعات الطلبات</div><div><b>${O.length}</b>طلبات</div><div><b>${data.bookings.reduce((a,b)=>a+b.seats.length,0)}</b>${data.bookings.reduce((a,b)=>a+b.seats.length,0)>10?'كرسي محجوز':'كراسي محجوزة'}</div>`;
   $('#tb').innerHTML=M.tables.map(([k,n])=>{const s={};B.filter(b=>b.tbl===k).forEach(b=>b.seats.forEach(i=>s[i]=b)),x=S.sample(day,time,k);return`<div class="mini" data-t="${k}"><div class="top">${n}</div>${around(i=>s[i]?'busy':x.includes(i)?'full':'',i=>s[i]?`كرسي ${i}، ${esc(s[i].name)}`:`كرسي ${i}`)}</div>`}).join('');
   const w=pick&&data.bookings.find(b=>b.code===pick);$('#who').innerHTML=w?`<div class="card"><header><span>${esc(w.name)}</span><span dir="ltr">${esc(w.phone)}</span></header><p>${hour(w.time)} · ${chairs(w.seats.length)} · <span dir="ltr">${esc(w.code)}</span></p><button class="cut" data-cut="${esc(w.code)}">الغي الحجز</button></div>`:'<p class="lead">اكبس على كرسي أحمر عشان تشوف الاسم.</p>';
   $('#os').innerHTML=O.length?O.map(o=>{const T=o.kind==='pickup'?STEP2:STEP,s=+o.status;return`<div class="card${seen&&!seen.has(o.code)?' new':''}"><header><span>${esc(o.name)}</span><span>${jd(+o.total)}</span></header><p>${o.kind==='pickup'?'استلام من المطعم':esc(o.area)+'، '+esc(o.address)} · <span dir="ltr">${esc(o.phone)}</span></p>${o.lines.map(l=>{const t=lineText(l);return`<p><b style="color:var(--ink)">${t.n}</b>${t.x?' · '+t.x:''}</p>`}).join('')}${o.note?`<p>ملاحظة: ${esc(o.note)}</p>`:''}${s<3?`<button class="big" data-next="${esc(o.code)}" data-s="${s+1}">${['ابدأ الطبخ',o.kind==='pickup'?'صار جاهز':'طلع عالطريق','وصل'][s]}</button>`:`<p style="margin-top:8px;color:#1f7a4d;font-weight:700">${T[3]}</p>`}</div>`}).join(''):'<p class="lead">لسا ما في طلبات لهاد اليوم.</p>';
@@ -165,9 +172,9 @@ const sheet=()=>{const n=cart.length,s=size(Math.max(n,5));$('#mine').innerHTML=
  $('#empty').hidden=!!n;$('#sum').hidden=$('#pay').hidden=!n;const del=kind==='delivery';$('#fee').hidden=!n||!del;$('#fee').lastChild.textContent=jd(M.delivery);$('#sum').lastChild.textContent=jd(total()+(del?M.delivery:0));
  document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===kind));document.querySelectorAll('.del').forEach(x=>x.hidden=!del)};
 const open=()=>{$('#pay .note').hidden=S.server;$('#pay .err').textContent='';sheet();$('#sheet').showModal()};
-$('#of').onsubmit=async e=>{e.preventDefault();const f=e.target.elements,er=$('#pay .err');er.textContent='';const v=k=>f[k].value.trim(),need=['name','phone',...(kind==='delivery'?['area','address']:[])];
+$('#of').onsubmit=async e=>{e.preventDefault();const f=e.target.elements,er=$('#pay .err');er.textContent='';const v=k=>k==='phone'?num2(f[k].value.trim()):f[k].value.trim(),need=['name','phone',...(kind==='delivery'?['area','address']:[])];
  for(const k of need)if(!v(k)||(k==='phone'&&v(k).replace(/\D/g,'').length<9)){er.textContent=WHY[k];f[k].focus();return}
- const b=$('#order');b.disabled=true;try{const j=await S.order({kind,name:v('name'),phone:v('phone'),area:v('area'),address:v('address'),note:v('note'),lines:cart.map(({id,no,plus,q})=>({id,no,plus,q}))});cart=[];save();$('#sheet').close();go('track/'+j.code)}
+ const b=$('#order');b.disabled=true;try{const j=await S.order({kind,name:v('name'),phone:v('phone'),area:v('area'),address:v('address'),note:v('note'),lines:cart.map(({id,no,plus,q})=>({id,no,plus,q}))});cart=[];save();mine0=j.code;try{localStorage.setItem('sabe3-last',mine0)}catch(e){}$('#sheet').close();go('track/'+j.code)}
  catch(x){er.textContent=x.why==='soldout'?`${(all[x.id]||{}).n||'صنف'} خلص اليوم. شيله من السفرة.`:why(x)}b.disabled=false};
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
